@@ -61,22 +61,37 @@
 
         </section>
 
-        <section class="content-section">
+        
+<section class="content-section">
+    <h2>Sports Activities</h2>
+    <p>Select a sport to view its exercise routine.</p>
 
-            <h2>Sports Activities</h2>
+    <div class="sports-grid">
+        <button class="sport" data-sport="Cricket">🏏 Cricket<br>View Routine</button>
+        <button class="sport" data-sport="Football">⚽ Football<br>View Routine</button>
+        <button class="sport" data-sport="Badminton">🏸 Badminton<br>View Routine</button>
+        <button class="sport" data-sport="Basketball">🏀 Basketball<br>View Routine</button>
+        <button class="sport" data-sport="Volleyball">🏐 Volleyball<br>View Routine</button>
+        <button class="sport" data-sport="Swimming">🏊 Swimming<br>View Routine</button>
+        <button class="sport" data-sport="Athletics">🏃 Athletics<br>View Routine</button>
+        <button class="sport" data-sport="Table Tennis">🏓 Table Tennis<br>View Routine</button>
+    </div>
+</section>
 
-            <div class="sports-grid">
-                <div class="sport">🏏 Cricket</div>
-                <div class="sport">⚽ Football</div>
-                <div class="sport">🏸 Badminton</div>
-                <div class="sport">🏀 Basketball</div>
-                <div class="sport">🏐 Volleyball</div>
-                <div class="sport">🏓 Table Tennis</div>
-                <div class="sport">🏃 Athletics</div>
-                <div class="sport">🏊 Swimming</div>
-            </div>
+<section class="content-section" id="routineSection" hidden>
+    <h2 id="routineTitle">Exercise Routine</h2>
 
-        </section>
+    <h3>Warm-up Exercises</h3>
+    <ul id="warmupList"></ul>
+
+    <h3>Main Exercises</h3>
+    <ul id="mainExerciseList"></ul>
+
+    <h3>Cool-down Exercises</h3>
+    <ul id="cooldownList"></ul>
+
+    <button id="closeRoutine">Close Routine</button>
+</section>
 
         <section class="content-section">
 
