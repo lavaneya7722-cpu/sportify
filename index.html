@@ -93,45 +93,54 @@
     <button id="closeRoutine">Close Routine</button>
 </section>
 
-        <section class="content-section">
+        
+<section class="content-section">
+    <h2>Tournament Management</h2>
 
-            <h2>Upcoming Tournaments</h2>
+    <form id="tournamentForm" class="tournament-form">
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Tournament</th>
-                        <th>Sport</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+        <input type="text" id="tournamentName"
+            placeholder="Tournament Name" required>
 
-                <tbody>
-                    <tr>
-                        <td>Annual Cricket Cup</td>
-                        <td>Cricket</td>
-                        <td>20 January 2027</td>
-                        <td>Upcoming</td>
-                    </tr>
+        <select id="tournamentSport" required>
+            <option value="">Select Sport</option>
+            <option>Cricket</option>
+            <option>Football</option>
+            <option>Badminton</option>
+            <option>Basketball</option>
+            <option>Volleyball</option>
+            <option>Swimming</option>
+            <option>Athletics</option>
+            <option>Table Tennis</option>
+        </select>
 
-                    <tr>
-                        <td>Football Championship</td>
-                        <td>Football</td>
-                        <td>25 January 2027</td>
-                        <td>Upcoming</td>
-                    </tr>
+        <input type="date" id="tournamentDate" required>
 
-                    <tr>
-                        <td>Badminton League</td>
-                        <td>Badminton</td>
-                        <td>02 February 2027</td>
-                        <td>Upcoming</td>
-                    </tr>
-                </tbody>
-            </table>
+        <input type="text" id="tournamentVenue"
+            placeholder="Tournament Venue" required>
 
-        </section>
+        <button type="submit">Add Tournament</button>
+
+    </form>
+
+    <h3>Upcoming Tournaments</h3>
+
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Sport</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="tournamentList"></tbody>
+        </table>
+    </div>
+</section>
 
     </main>
 
