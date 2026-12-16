@@ -120,32 +120,54 @@ document.getElementById("closeRoutine").addEventListener("click", function() {
 
 });
 
-// Tournament Management
-
-let tournaments = JSON.parse(
-    localStorage.getItem("sportifyTournaments")
-) || [
-    {
-        name: "Annual Cricket Cup",
-        sport: "Cricket",
-        date: "2027-01-20",
-        venue: "College Ground"
-    },
-    {
-        name: "Football Championship",
-        sport: "Football",
-        date: "2027-01-25",
-        venue: "Sports Stadium"
-    }
-];
+// TOURNAMENT MANAGEMENT
 
 const tournamentForm = document.getElementById("tournamentForm");
+const tournamentList = document.getElementById("tournamentList");
 
+// Load saved tournaments safely
+let tournaments = [];
+
+try {
+    tournaments = JSON.parse(
+        localStorage.getItem("sportifyTournaments")
+    ) || [];
+} catch (error) {
+    tournaments = [];
+}
+
+// Add sample tournaments if the list is empty
+if (tournaments.length === 0) {
+    tournaments = [
+        {
+            name: "Annual Cricket Cup",
+            sport: "Cricket",
+            date: "2027-01-20",
+            venue: "College Ground"
+        },
+        {
+            name: "Football Championship",
+            sport: "Football",
+            date: "2027-01-25",
+            venue: "Sports Stadium"
+        }
+    ];
+}
+
+// Save tournaments
+function saveTournaments() {
+    localStorage.setItem(
+        "sportifyTournaments",
+        JSON.stringify(tournaments)
+    );
+
+    displayTournaments();
+}
+
+// Display tournaments
 function displayTournaments() {
 
-    const list = document.getElementById("tournamentList");
-
-    list.innerHTML = "";
+    tournamentList.innerHTML = "";
 
     tournaments.forEach((tournament, index) => {
 
@@ -172,40 +194,41 @@ function displayTournaments() {
         deleteButton.className = "delete-btn";
 
         deleteButton.addEventListener("click", function() {
+
             tournaments.splice(index, 1);
+
             saveTournaments();
+
         });
 
         actionCell.appendChild(deleteButton);
         row.appendChild(actionCell);
 
-        list.appendChild(row);
+        tournamentList.appendChild(row);
 
     });
-
 }
 
-function saveTournaments() {
-
-    localStorage.setItem(
-        "sportifyTournaments",
-        JSON.stringify(tournaments)
-    );
-
-    displayTournaments();
-
-}
-
+// Add new tournament
 tournamentForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
     const newTournament = {
-        name: document.getElementById("tournamentName").value,
+        name: document.getElementById("tournamentName").value.trim(),
         sport: document.getElementById("tournamentSport").value,
         date: document.getElementById("tournamentDate").value,
-        venue: document.getElementById("tournamentVenue").value
+        venue: document.getElementById("tournamentVenue").value.trim()
     };
+
+    if (!newTournament.name ||
+        !newTournament.sport ||
+        !newTournament.date ||
+        !newTournament.venue) {
+
+        alert("Please fill in all tournament details.");
+        return;
+    }
 
     tournaments.push(newTournament);
 
@@ -213,6 +236,9 @@ tournamentForm.addEventListener("submit", function(event) {
 
     tournamentForm.reset();
 
+    alert("Tournament added successfully!");
+
 });
 
-displayTournaments();
+// Initial display
+saveTournaments();
