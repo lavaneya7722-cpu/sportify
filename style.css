@@ -245,3 +245,48 @@ th {
 #closeRoutine:hover {
     background: #2563eb;
 }
+
+/* Tournament Management */
+
+.tournament-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.tournament-form input,
+.tournament-form select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.tournament-form button {
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tournament-form button:hover {
+    background: #14213d;
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .tournament-form {
+        grid-template-columns: 1fr;
+    }
+}
