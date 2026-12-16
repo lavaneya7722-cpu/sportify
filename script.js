@@ -119,3 +119,100 @@ document.getElementById("closeRoutine").addEventListener("click", function() {
     routineSection.hidden = true;
 
 });
+
+// Tournament Management
+
+let tournaments = JSON.parse(
+    localStorage.getItem("sportifyTournaments")
+) || [
+    {
+        name: "Annual Cricket Cup",
+        sport: "Cricket",
+        date: "2027-01-20",
+        venue: "College Ground"
+    },
+    {
+        name: "Football Championship",
+        sport: "Football",
+        date: "2027-01-25",
+        venue: "Sports Stadium"
+    }
+];
+
+const tournamentForm = document.getElementById("tournamentForm");
+
+function displayTournaments() {
+
+    const list = document.getElementById("tournamentList");
+
+    list.innerHTML = "";
+
+    tournaments.forEach((tournament, index) => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            tournament.name,
+            tournament.sport,
+            tournament.date,
+            tournament.venue
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.addEventListener("click", function() {
+            tournaments.splice(index, 1);
+            saveTournaments();
+        });
+
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        list.appendChild(row);
+
+    });
+
+}
+
+function saveTournaments() {
+
+    localStorage.setItem(
+        "sportifyTournaments",
+        JSON.stringify(tournaments)
+    );
+
+    displayTournaments();
+
+}
+
+tournamentForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const newTournament = {
+        name: document.getElementById("tournamentName").value,
+        sport: document.getElementById("tournamentSport").value,
+        date: document.getElementById("tournamentDate").value,
+        venue: document.getElementById("tournamentVenue").value
+    };
+
+    tournaments.push(newTournament);
+
+    saveTournaments();
+
+    tournamentForm.reset();
+
+});
+
+displayTournaments();
