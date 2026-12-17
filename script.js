@@ -162,26 +162,21 @@ function saveTournaments() {
     displayTournaments();
 }
 
-// Display tournaments
+ // Display tournaments
 function displayTournaments() {
-
-    tournamentList.innerHTML = "";
-function displayTournaments() {
-
     tournamentList.innerHTML = "";
 
-    // Update dashboard card (only future/today tournaments)
+    // Update dashboard tournament count
     const upcomingCard = document.getElementById("upcomingTournamentsCount");
+
     if (upcomingCard) {
         upcomingCard.textContent = tournaments.filter(
             t => t.date >= getTodayDate()
         ).length;
     }
 
-    tournaments.forEach((tournament, index) => {
-    // ...rest stays the same
-    tournaments.forEach((tournament, index) => {
-
+    // Display tournament rows
+    tournaments.forEach(function(tournament, index) {
         const row = document.createElement("tr");
 
         const values = [
@@ -191,38 +186,31 @@ function displayTournaments() {
             tournament.venue
         ];
 
-        values.forEach(value => {
+        values.forEach(function(value) {
             const cell = document.createElement("td");
             cell.textContent = value;
             row.appendChild(cell);
         });
 
         const actionCell = document.createElement("td");
-
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
 
         deleteButton.addEventListener("click", function() {
-
             tournaments.splice(index, 1);
-
             saveTournaments();
-
         });
 
         actionCell.appendChild(deleteButton);
         row.appendChild(actionCell);
-
         tournamentList.appendChild(row);
-
     });
 }
 
 // Add new tournament
 tournamentForm.addEventListener("submit", function(event) {
-
     event.preventDefault();
 
     const newTournament = {
@@ -232,25 +220,23 @@ tournamentForm.addEventListener("submit", function(event) {
         venue: document.getElementById("tournamentVenue").value.trim()
     };
 
-    if (!newTournament.name ||
+    if (
+        !newTournament.name ||
         !newTournament.sport ||
         !newTournament.date ||
-        !newTournament.venue) {
-
+        !newTournament.venue
+    ) {
         alert("Please fill in all tournament details.");
         return;
     }
 
     tournaments.push(newTournament);
-
     saveTournaments();
-
     tournamentForm.reset();
 
     alert("Tournament added successfully!");
-
 });
-}
+
 // Initial display
 saveTournaments();
 
