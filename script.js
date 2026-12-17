@@ -219,7 +219,7 @@ tournamentForm.addEventListener("submit", function(event) {
         date: document.getElementById("tournamentDate").value,
         venue: document.getElementById("tournamentVenue").value.trim()
     };
-
+    
     if (
         !newTournament.name ||
         !newTournament.sport ||
