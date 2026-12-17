@@ -64,35 +64,43 @@ const routines = {
 };
 
 
-// Display Selected Routine
+
+ // Display Selected Routine Under Sports Activities
 
 const sportButtons = document.querySelectorAll(".sport");
 
 const routineSection = document.getElementById("routineSection");
 
 sportButtons.forEach(button => {
+
     button.addEventListener("click", function() {
 
         const sportName = this.dataset.sport;
+
         const routine = routines[sportName];
 
         document.getElementById("routineTitle").textContent =
             sportName + " Exercise Routine";
 
         showExercises("warmupList", routine.warmup);
+
         showExercises("mainExerciseList", routine.main);
+
         showExercises("cooldownList", routine.cooldown);
 
         routineSection.hidden = false;
 
         routineSection.scrollIntoView({
-            behavior: "smooth"
+            behavior: "smooth",
+            block: "start"
         });
+
     });
+
 });
 
 
-// Add Exercise List
+// Display Exercise Lists
 
 function showExercises(elementId, exercises) {
 
@@ -109,16 +117,8 @@ function showExercises(elementId, exercises) {
         list.appendChild(item);
 
     });
+
 }
-
-
-// Close Routine
-
-document.getElementById("closeRoutine").addEventListener("click", function() {
-
-    routineSection.hidden = true;
-
-});
 
 // TOURNAMENT MANAGEMENT
 
