@@ -1065,41 +1065,40 @@ displayEquipment();
 
 updateEquipmentSummary();
 
+ 
  // SPORTIFY SIDEBAR PAGE NAVIGATION
 
-const navLinks = document.querySelectorAll(".sidebar nav a");
-const dashboardHeader = document.querySelector("header");
-const dashboardCards = document.getElementById("dashboardSection");
-const allSections = document.querySelectorAll(".content-section");
+document.addEventListener("DOMContentLoaded", function () {
 
-function showPage(pageId) {
+    const navLinks = document.querySelectorAll(".sidebar nav a");
+    const dashboardHeader = document.querySelector("header");
+    const dashboardCards = document.getElementById("dashboardSection");
+    const allSections = document.querySelectorAll(".content-section");
 
-    dashboardHeader.hidden = pageId !== "dashboardSection";
-    dashboardCards.hidden = pageId !== "dashboardSection";
+    function showPage(pageId) {
 
-    allSections.forEach(function(section) {
-        section.hidden = section.id !== pageId;
+        dashboardHeader.hidden = pageId !== "dashboardSection";
+        dashboardCards.hidden = pageId !== "dashboardSection";
+
+        allSections.forEach(function (section) {
+            section.hidden = section.id !== pageId;
+        });
+
+        navLinks.forEach(function (link) {
+            link.classList.toggle(
+                "active",
+                link.dataset.section === pageId
+            );
+        });
+    }
+
+    navLinks.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            showPage(link.dataset.section);
+        });
     });
 
-    navLinks.forEach(function(link) {
-        link.classList.toggle(
-            "active",
-            link.dataset.section === pageId
-        );
-    });
-}
-
-navLinks.forEach(function(link) {
-
-    link.addEventListener("click", function(event) {
-
-        event.preventDefault();
-
-        showPage(link.dataset.section);
-
-    });
+    showPage("dashboardSection");
 
 });
-
-// Show Dashboard when website opens
-showPage("dashboardSection");
