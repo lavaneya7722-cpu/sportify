@@ -15,7 +15,6 @@
         <nav>
     <a href="#" class="active" data-section="dashboardSection">Dashboard</a>
     <a href="#" data-section="sportsSection">Sports Activities</a>
-    <a href="#" data-section="routineSection">Exercise Routines</a>
     <a href="#" data-section="tournamentSection">Tournaments</a>
     <a href="#" data-section="playersSection">Players</a>
     <a href="#" data-section="attendanceSection">Attendance</a>
@@ -62,11 +61,16 @@
         </section>
 
         
+
+<!-- SPORTS ACTIVITIES AND EXERCISE ROUTINES -->
+
 <section class="content-section" id="sportsSection">
+
     <h2>Sports Activities</h2>
     <p>Select a sport to view its exercise routine.</p>
 
     <div class="sports-grid">
+
         <button class="sport" data-sport="Cricket">🏏 Cricket<br>View Routine</button>
         <button class="sport" data-sport="Football">⚽ Football<br>View Routine</button>
         <button class="sport" data-sport="Badminton">🏸 Badminton<br>View Routine</button>
@@ -75,22 +79,26 @@
         <button class="sport" data-sport="Swimming">🏊 Swimming<br>View Routine</button>
         <button class="sport" data-sport="Athletics">🏃 Athletics<br>View Routine</button>
         <button class="sport" data-sport="Table Tennis">🏓 Table Tennis<br>View Routine</button>
+
     </div>
-</section>
 
-<section class="content-section" id="routineSection" hidden>
-    <h2 id="routineTitle">Exercise Routine</h2>
+    <!-- Exercise Routine Display -->
 
-    <h3>Warm-up Exercises</h3>
-    <ul id="warmupList"></ul>
+    <div id="routineSection" hidden>
 
-    <h3>Main Exercises</h3>
-    <ul id="mainExerciseList"></ul>
+        <h2 id="routineTitle">Exercise Routine</h2>
 
-    <h3>Cool-down Exercises</h3>
-    <ul id="cooldownList"></ul>
+        <h3>Warm-up Exercises</h3>
+        <ul id="warmupList"></ul>
 
-    <button id="closeRoutine">Close Routine</button>
+        <h3>Main Exercises</h3>
+        <ul id="mainExerciseList"></ul>
+
+        <h3>Cool-down Exercises</h3>
+        <ul id="cooldownList"></ul>
+
+    </div>
+
 </section>
 
         
