@@ -234,6 +234,108 @@
 </section>
 </escape>
 
+<!-- EQUIPMENT MANAGEMENT -->
+<section class="content-section" id="equipmentSection">
+
+    <h2>Equipment Management</h2>
+
+    <p>Add and manage sports equipment inventory.</p>
+
+    <!-- Equipment Registration Form -->
+    <form id="equipmentForm" class="equipment-form">
+
+        <input type="text"
+            id="equipmentName"
+            placeholder="Equipment Name (e.g. Cricket Bat)"
+            required>
+
+        <select id="equipmentSport" required>
+            <option value="">Select Sport</option>
+            <option>Cricket</option>
+            <option>Football</option>
+            <option>Badminton</option>
+            <option>Basketball</option>
+            <option>Volleyball</option>
+            <option>Swimming</option>
+            <option>Athletics</option>
+            <option>Table Tennis</option>
+        </select>
+
+        <input type="number"
+            id="equipmentQuantity"
+            placeholder="Total Quantity"
+            min="1"
+            required>
+
+        <input type="number"
+            id="equipmentAvailable"
+            placeholder="Available Quantity"
+            min="0"
+            required>
+
+        <select id="equipmentCondition" required>
+            <option value="">Select Condition</option>
+            <option>Good</option>
+            <option>Needs Repair</option>
+            <option>Damaged</option>
+        </select>
+
+        <button type="submit" id="equipmentSubmitBtn">
+            Add Equipment
+        </button>
+
+        <button type="button" id="cancelEquipmentEdit" hidden>
+            Cancel Edit
+        </button>
+
+    </form>
+
+    <!-- Inventory Summary -->
+    <div class="equipment-summary">
+
+        <div class="equipment-stat">
+            <h3>Total Equipment</h3>
+            <p id="totalEquipmentCount">0</p>
+        </div>
+
+        <div class="equipment-stat">
+            <h3>Total Quantity</h3>
+            <p id="totalEquipmentQuantity">0</p>
+        </div>
+
+        <div class="equipment-stat">
+            <h3>Available</h3>
+            <p id="availableEquipmentQuantity">0</p>
+        </div>
+
+    </div>
+
+    <!-- Equipment Table -->
+    <h3>Equipment Inventory</h3>
+
+    <div style="overflow-x:auto; margin-top:20px;">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Equipment</th>
+                    <th>Sport</th>
+                    <th>Total</th>
+                    <th>Available</th>
+                    <th>Condition</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="equipmentList"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
     </main>
 
     <script src="script.js"></script>
