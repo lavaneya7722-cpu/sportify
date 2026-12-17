@@ -650,3 +650,422 @@ displayPlayers();
 displayAttendance();
 
 updateDashboardStats();
+
+/* =====================================
+   EQUIPMENT MANAGEMENT
+===================================== */
+
+// Get HTML elements
+
+const equipmentForm = document.getElementById("equipmentForm");
+
+const equipmentList = document.getElementById("equipmentList");
+
+const equipmentSubmitBtn = document.getElementById("equipmentSubmitBtn");
+
+const cancelEquipmentEdit = document.getElementById("cancelEquipmentEdit");
+
+
+// Load equipment data from LocalStorage
+
+let equipmentItems = [];
+
+try {
+
+    equipmentItems = JSON.parse(
+        localStorage.getItem("sportifyEquipment")
+    ) || [];
+
+} catch (error) {
+
+    equipmentItems = [];
+
+}
+
+
+// Track which equipment is being edited
+
+let editingEquipmentId = null;
+
+
+// Save equipment data
+
+function saveEquipment() {
+
+    localStorage.setItem(
+        "sportifyEquipment",
+        JSON.stringify(equipmentItems)
+    );
+
+    displayEquipment();
+
+    updateEquipmentSummary();
+
+}
+
+
+// Display equipment inventory
+
+function displayEquipment() {
+
+    equipmentList.innerHTML = "";
+
+    equipmentItems.forEach(item => {
+
+        const row = document.createElement("tr");
+
+
+        // Equipment ID
+
+        const idCell = document.createElement("td");
+
+        idCell.textContent = item.id;
+
+        row.appendChild(idCell);
+
+
+        // Equipment name
+
+        const nameCell = document.createElement("td");
+
+        nameCell.textContent = item.name;
+
+        row.appendChild(nameCell);
+
+
+        // Sport
+
+        const sportCell = document.createElement("td");
+
+        sportCell.textContent = item.sport;
+
+        row.appendChild(sportCell);
+
+
+        // Total quantity
+
+        const totalCell = document.createElement("td");
+
+        totalCell.textContent = item.quantity;
+
+        row.appendChild(totalCell);
+
+
+        // Available quantity
+
+        const availableCell = document.createElement("td");
+
+        availableCell.textContent = item.available;
+
+        row.appendChild(availableCell);
+
+
+        // Condition
+
+        const conditionCell = document.createElement("td");
+
+        conditionCell.textContent = item.condition;
+
+        row.appendChild(conditionCell);
+
+
+        // Availability status
+
+        const statusCell = document.createElement("td");
+
+        if (Number(item.available) === 0) {
+
+            statusCell.textContent = "Unavailable";
+
+            statusCell.className = "equipment-status unavailable";
+
+        } else if (
+            Number(item.available) <= Number(item.quantity) * 0.25
+        ) {
+
+            statusCell.textContent = "Low Stock";
+
+            statusCell.className = "equipment-status low-stock";
+
+        } else {
+
+            statusCell.textContent = "Available";
+
+            statusCell.className = "equipment-status";
+
+        }
+
+        row.appendChild(statusCell);
+
+
+        // Action buttons
+
+        const actionCell = document.createElement("td");
+
+
+        // Edit button
+
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+
+        editButton.className = "edit-equipment-btn";
+
+        editButton.addEventListener("click", function() {
+
+            editEquipment(item.id);
+
+        });
+
+        actionCell.appendChild(editButton);
+
+
+        // Delete button
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.className = "delete-equipment-btn";
+
+        deleteButton.addEventListener("click", function() {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this equipment?"
+            );
+
+            if (confirmDelete) {
+
+                equipmentItems = equipmentItems.filter(
+                    equipment => equipment.id !== item.id
+                );
+
+                saveEquipment();
+
+            }
+
+        });
+
+        actionCell.appendChild(deleteButton);
+
+
+        row.appendChild(actionCell);
+
+        equipmentList.appendChild(row);
+
+    });
+
+}
+
+
+// Add or update equipment
+
+equipmentForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    // Get form values
+
+    const name = document.getElementById("equipmentName").value.trim();
+
+    const sport = document.getElementById("equipmentSport").value;
+
+    const quantity = Number(
+        document.getElementById("equipmentQuantity").value
+    );
+
+    const available = Number(
+        document.getElementById("equipmentAvailable").value
+    );
+
+    const condition = document.getElementById("equipmentCondition").value;
+
+
+    // Validate values
+
+    if (
+        !name ||
+        !sport ||
+        !condition ||
+        !Number.isInteger(quantity) ||
+        !Number.isInteger(available) ||
+        quantity < 1 ||
+        available < 0 ||
+        available > quantity
+    ) {
+
+        alert(
+            "Please enter valid details. Available quantity cannot be greater than total quantity."
+        );
+
+        return;
+
+    }
+
+
+    // If editing existing equipment
+
+    if (editingEquipmentId !== null) {
+
+        const equipment = equipmentItems.find(
+            item => item.id === editingEquipmentId
+        );
+
+        if (equipment) {
+
+            equipment.name = name;
+
+            equipment.sport = sport;
+
+            equipment.quantity = quantity;
+
+            equipment.available = available;
+
+            equipment.condition = condition;
+
+        }
+
+        alert("Equipment updated successfully!");
+
+    } else {
+
+
+        // Create new equipment
+
+        const newEquipment = {
+
+            id: Date.now(),
+
+            name: name,
+
+            sport: sport,
+
+            quantity: quantity,
+
+            available: available,
+
+            condition: condition
+
+        };
+
+
+        equipmentItems.push(newEquipment);
+
+        alert("Equipment added successfully!");
+
+    }
+
+
+    // Save and refresh
+
+    saveEquipment();
+
+    equipmentForm.reset();
+
+    editingEquipmentId = null;
+
+    equipmentSubmitBtn.textContent = "Add Equipment";
+
+    cancelEquipmentEdit.hidden = true;
+
+});
+
+
+// Edit equipment
+
+function editEquipment(id) {
+
+    const equipment = equipmentItems.find(
+        item => item.id === id
+    );
+
+    if (!equipment) {
+
+        return;
+
+    }
+
+
+    // Fill form with existing data
+
+    document.getElementById("equipmentName").value = equipment.name;
+
+    document.getElementById("equipmentSport").value = equipment.sport;
+
+    document.getElementById("equipmentQuantity").value = equipment.quantity;
+
+    document.getElementById("equipmentAvailable").value = equipment.available;
+
+    document.getElementById("equipmentCondition").value = equipment.condition;
+
+
+    // Set editing mode
+
+    editingEquipmentId = id;
+
+    equipmentSubmitBtn.textContent = "Update Equipment";
+
+    cancelEquipmentEdit.hidden = false;
+
+
+    // Scroll to form
+
+    equipmentForm.scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+// Cancel editing
+
+cancelEquipmentEdit.addEventListener("click", function() {
+
+    equipmentForm.reset();
+
+    editingEquipmentId = null;
+
+    equipmentSubmitBtn.textContent = "Add Equipment";
+
+    cancelEquipmentEdit.hidden = true;
+
+});
+
+
+// Update inventory summary
+
+function updateEquipmentSummary() {
+
+    const totalEquipment = equipmentItems.length;
+
+    const totalQuantity = equipmentItems.reduce(
+        (sum, item) => sum + Number(item.quantity),
+        0
+    );
+
+    const availableQuantity = equipmentItems.reduce(
+        (sum, item) => sum + Number(item.available),
+        0
+    );
+
+
+    document.getElementById("totalEquipmentCount").textContent =
+        totalEquipment;
+
+    document.getElementById("totalEquipmentQuantity").textContent =
+        totalQuantity;
+
+    document.getElementById("availableEquipmentQuantity").textContent =
+        availableQuantity;
+
+}
+
+
+// Initial display
+
+displayEquipment();
+
+updateEquipmentSummary();
