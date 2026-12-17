@@ -63,34 +63,53 @@ const routines = {
     }
 };
 
+ // SPORTS ACTIVITIES - DISPLAY EXERCISE ROUTINE
 
-
- // Display Selected Routine Under Sports Activities
-
-const sportButtons = document.querySelectorAll(".sport");
-
-const routineSection = document.getElementById("routineSection");
-
-sportButtons.forEach(button => {
+document.querySelectorAll(".sport").forEach(function(button) {
 
     button.addEventListener("click", function() {
 
-        const sportName = this.dataset.sport;
+        const sportName = button.getAttribute("data-sport");
+
+        if (!routines[sportName]) {
+            alert("Routine not found for " + sportName);
+            return;
+        }
 
         const routine = routines[sportName];
 
         document.getElementById("routineTitle").textContent =
             sportName + " Exercise Routine";
 
-        showExercises("warmupList", routine.warmup);
+        const warmupList = document.getElementById("warmupList");
+        const mainExerciseList = document.getElementById("mainExerciseList");
+        const cooldownList = document.getElementById("cooldownList");
 
-        showExercises("mainExerciseList", routine.main);
+        warmupList.innerHTML = "";
+        mainExerciseList.innerHTML = "";
+        cooldownList.innerHTML = "";
 
-        showExercises("cooldownList", routine.cooldown);
+        routine.warmup.forEach(function(exercise) {
+            const li = document.createElement("li");
+            li.textContent = exercise;
+            warmupList.appendChild(li);
+        });
 
-        routineSection.hidden = false;
+        routine.main.forEach(function(exercise) {
+            const li = document.createElement("li");
+            li.textContent = exercise;
+            mainExerciseList.appendChild(li);
+        });
 
-        routineSection.scrollIntoView({
+        routine.cooldown.forEach(function(exercise) {
+            const li = document.createElement("li");
+            li.textContent = exercise;
+            cooldownList.appendChild(li);
+        });
+
+        document.getElementById("routineSection").hidden = false;
+
+        document.getElementById("routineSection").scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
@@ -98,27 +117,6 @@ sportButtons.forEach(button => {
     });
 
 });
-
-
-// Display Exercise Lists
-
-function showExercises(elementId, exercises) {
-
-    const list = document.getElementById(elementId);
-
-    list.innerHTML = "";
-
-    exercises.forEach(exercise => {
-
-        const item = document.createElement("li");
-
-        item.textContent = exercise;
-
-        list.appendChild(item);
-
-    });
-
-}
 
 // TOURNAMENT MANAGEMENT
 
@@ -1069,59 +1067,42 @@ function updateEquipmentSummary() {
 displayEquipment();
 
 updateEquipmentSummary();
-// SPORTIFY SIDEBAR PAGE NAVIGATION
+
+ // SPORTIFY SIDEBAR PAGE NAVIGATION
 
 const navLinks = document.querySelectorAll(".sidebar nav a");
 const dashboardHeader = document.querySelector("header");
 const dashboardCards = document.getElementById("dashboardSection");
-
 const allSections = document.querySelectorAll(".content-section");
 
 function showPage(pageId) {
 
-    // Hide dashboard header and cards
-    dashboardHeader.hidden = true;
-    dashboardCards.hidden = true;
+    dashboardHeader.hidden = pageId !== "dashboardSection";
+    dashboardCards.hidden = pageId !== "dashboardSection";
 
-    // Hide all content sections
-    allSections.forEach(section => {
-        section.hidden = true;
+    allSections.forEach(function(section) {
+        section.hidden = section.id !== pageId;
     });
 
-    // Show selected page
-    if (pageId === "dashboardSection") {
-        dashboardHeader.hidden = false;
-        dashboardCards.hidden = false;
-    } else {
-        const selectedPage = document.getElementById(pageId);
-
-        if (selectedPage) {
-            selectedPage.hidden = false;
-        }
-    }
-
-    // Update sidebar highlight
-    navLinks.forEach(link => {
-        link.classList.remove("active");
+    navLinks.forEach(function(link) {
+        link.classList.toggle(
+            "active",
+            link.dataset.section === pageId
+        );
     });
-
-    const activeLink = document.querySelector(
-        '.sidebar nav a[data-section="' + pageId + '"]'
-    );
-
-    if (activeLink) {
-        activeLink.classList.add("active");
-    }
 }
 
-// Sidebar click events
-navLinks.forEach(link => {
+navLinks.forEach(function(link) {
+
     link.addEventListener("click", function(event) {
+
         event.preventDefault();
 
-        showPage(this.dataset.section);
+        showPage(link.dataset.section);
+
     });
+
 });
 
-// Open Dashboard first
+// Show Dashboard when website opens
 showPage("dashboardSection");
