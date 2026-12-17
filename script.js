@@ -242,3 +242,411 @@ tournamentForm.addEventListener("submit", function(event) {
 
 // Initial display
 saveTournaments();
+
+/* =====================================
+   PLAYERS MANAGEMENT
+===================================== */
+
+// Get HTML elements
+const playerForm = document.getElementById("playerForm");
+const playerList = document.getElementById("playerList");
+
+// Load saved players from LocalStorage
+let players = [];
+
+try {
+    players = JSON.parse(
+        localStorage.getItem("sportifyPlayers")
+    ) || [];
+} catch (error) {
+    players = [];
+}
+
+// Save players
+function savePlayers() {
+    localStorage.setItem(
+        "sportifyPlayers",
+        JSON.stringify(players)
+    );
+
+    displayPlayers();
+    displayAttendance();
+    updateDashboardStats();
+}
+
+// Display registered players
+function displayPlayers() {
+
+    playerList.innerHTML = "";
+
+    players.forEach((player) => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            player.id,
+            player.name,
+            player.age,
+            player.sport,
+            player.contact
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        // Delete button
+        const actionCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.className = "delete-player-btn";
+
+        deleteButton.addEventListener("click", function() {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this player?"
+            );
+
+            if (confirmDelete) {
+
+                players = players.filter(
+                    p => p.id !== player.id
+                );
+
+                savePlayers();
+
+            }
+
+        });
+
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+
+        playerList.appendChild(row);
+
+    });
+
+}
+
+
+// Register a new player
+playerForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const newPlayer = {
+
+        id: Date.now(),
+
+        name: document.getElementById("playerName").value.trim(),
+
+        age: document.getElementById("playerAge").value,
+
+        sport: document.getElementById("playerSport").value,
+
+        contact: document.getElementById("playerContact").value.trim()
+
+    };
+
+    if (
+        !newPlayer.name ||
+        !newPlayer.age ||
+        !newPlayer.sport ||
+        !newPlayer.contact
+    ) {
+
+        alert("Please fill in all player details.");
+
+        return;
+
+    }
+
+    players.push(newPlayer);
+
+    savePlayers();
+
+    playerForm.reset();
+
+    alert("Player registered successfully!");
+
+});
+
+
+/* =====================================
+   ATTENDANCE MANAGEMENT
+===================================== */
+
+// Get attendance elements
+const attendanceDate = document.getElementById("attendanceDate");
+
+const attendanceList = document.getElementById("attendanceList");
+
+const attendanceSummary = document.getElementById("attendanceSummary");
+
+
+// Get today's date in local time
+function getTodayDate() {
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+// Set default attendance date
+attendanceDate.value = getTodayDate();
+
+
+// Load saved attendance
+let attendanceRecords = {};
+
+try {
+
+    attendanceRecords = JSON.parse(
+        localStorage.getItem("sportifyAttendance")
+    ) || {};
+
+} catch (error) {
+
+    attendanceRecords = {};
+
+}
+
+
+// Save attendance records
+function saveAttendance() {
+
+    localStorage.setItem(
+        "sportifyAttendance",
+        JSON.stringify(attendanceRecords)
+    );
+
+    displayAttendance();
+
+    updateDashboardStats();
+
+}
+
+
+// Display attendance table
+function displayAttendance() {
+
+    attendanceList.innerHTML = "";
+
+    const selectedDate = attendanceDate.value;
+
+    if (!selectedDate) {
+
+        attendanceSummary.textContent =
+            "Please select an attendance date.";
+
+        return;
+
+    }
+
+    // Get records for selected date
+    const dailyRecords = attendanceRecords[selectedDate] || {};
+
+    let presentCount = 0;
+
+    let absentCount = 0;
+
+    let unmarkedCount = 0;
+
+
+    players.forEach(player => {
+
+        const row = document.createElement("tr");
+
+        // Player name
+        const nameCell = document.createElement("td");
+
+        nameCell.textContent = player.name;
+
+        row.appendChild(nameCell);
+
+
+        // Sport
+        const sportCell = document.createElement("td");
+
+        sportCell.textContent = player.sport;
+
+        row.appendChild(sportCell);
+
+
+        // Present button
+        const presentCell = document.createElement("td");
+
+        const presentButton = document.createElement("button");
+
+        presentButton.textContent = "Present";
+
+        presentButton.className = "attendance-btn present-btn";
+
+        presentButton.addEventListener("click", function() {
+
+            markAttendance(player.id, "Present");
+
+        });
+
+        presentCell.appendChild(presentButton);
+
+        row.appendChild(presentCell);
+
+
+        // Absent button
+        const absentCell = document.createElement("td");
+
+        const absentButton = document.createElement("button");
+
+        absentButton.textContent = "Absent";
+
+        absentButton.className = "attendance-btn absent-btn";
+
+        absentButton.addEventListener("click", function() {
+
+            markAttendance(player.id, "Absent");
+
+        });
+
+        absentCell.appendChild(absentButton);
+
+        row.appendChild(absentCell);
+
+
+        // Attendance status
+        const statusCell = document.createElement("td");
+
+        const status = dailyRecords[player.id] || "Not Marked";
+
+        statusCell.textContent = status;
+
+        statusCell.className = "attendance-status";
+
+        row.appendChild(statusCell);
+
+
+        // Count attendance
+        if (status === "Present") {
+
+            presentCount++;
+
+        } else if (status === "Absent") {
+
+            absentCount++;
+
+        } else {
+
+            unmarkedCount++;
+
+        }
+
+
+        attendanceList.appendChild(row);
+
+    });
+
+
+    // Attendance summary
+    attendanceSummary.textContent =
+        "Total Players: " + players.length +
+        " | Present: " + presentCount +
+        " | Absent: " + absentCount +
+        " | Not Marked: " + unmarkedCount;
+
+}
+
+
+// Mark player attendance
+function markAttendance(playerId, status) {
+
+    const selectedDate = attendanceDate.value;
+
+    if (!selectedDate) {
+
+        alert("Please select an attendance date.");
+
+        return;
+
+    }
+
+    // Create date record if it doesn't exist
+    if (!attendanceRecords[selectedDate]) {
+
+        attendanceRecords[selectedDate] = {};
+
+    }
+
+    // Save player attendance
+    attendanceRecords[selectedDate][playerId] = status;
+
+    saveAttendance();
+
+}
+
+
+// Change attendance date
+attendanceDate.addEventListener("change", function() {
+
+    displayAttendance();
+
+});
+
+
+// Update dashboard cards
+function updateDashboardStats() {
+
+    // Total players
+    const totalPlayersCard = document.querySelector(
+        "#totalPlayersCount"
+    );
+
+    if (totalPlayersCard) {
+
+        totalPlayersCard.textContent = players.length;
+
+    }
+
+    // Today's attendance
+    const presentCard = document.querySelector(
+        "#todayAttendanceCount"
+    );
+
+    if (presentCard) {
+
+        const todayRecords = attendanceRecords[getTodayDate()] || {};
+
+        const presentPlayers = Object.values(todayRecords).filter(
+            status => status === "Present"
+        ).length;
+
+        presentCard.textContent = presentPlayers;
+
+    }
+
+}
+
+
+// Initial display
+displayPlayers();
+
+displayAttendance();
+
+updateDashboardStats();
