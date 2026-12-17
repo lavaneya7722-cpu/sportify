@@ -1065,40 +1065,42 @@ displayEquipment();
 
 updateEquipmentSummary();
 
- 
  // SPORTIFY SIDEBAR PAGE NAVIGATION
 
-document.addEventListener("DOMContentLoaded", function () {
+const navLinks = document.querySelectorAll(".sidebar nav a");
+const dashboardHeader = document.querySelector("header");
+const allSections = document.querySelectorAll(".content-section");
 
-    const navLinks = document.querySelectorAll(".sidebar nav a");
-    const dashboardHeader = document.querySelector("header");
-    const dashboardCards = document.getElementById("dashboardSection");
-    const allSections = document.querySelectorAll(".content-section");
+navLinks.forEach(function(link) {
+    link.addEventListener("click", function(event) {
+        event.preventDefault();
 
-    function showPage(pageId) {
+        const pageId = link.getAttribute("data-section");
 
-        dashboardHeader.hidden = pageId !== "dashboardSection";
-        dashboardCards.hidden = pageId !== "dashboardSection";
+        // Hide dashboard header
+        if (dashboardHeader) {
+            dashboardHeader.hidden = pageId !== "dashboardSection";
+        }
 
-        allSections.forEach(function (section) {
+        // Show only the selected section
+        allSections.forEach(function(section) {
             section.hidden = section.id !== pageId;
         });
 
-        navLinks.forEach(function (link) {
-            link.classList.toggle(
-                "active",
-                link.dataset.section === pageId
-            );
+        // Update active sidebar button
+        navLinks.forEach(function(navLink) {
+            navLink.classList.remove("active");
         });
-    }
 
-    navLinks.forEach(function (link) {
-        link.addEventListener("click", function (event) {
-            event.preventDefault();
-            showPage(link.dataset.section);
-        });
+        link.classList.add("active");
     });
-
-    showPage("dashboardSection");
-
 });
+
+// Show Dashboard when website opens
+allSections.forEach(function(section) {
+    section.hidden = section.id !== "dashboardSection";
+});
+
+if (dashboardHeader) {
+    dashboardHeader.hidden = false;
+}
