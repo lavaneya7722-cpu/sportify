@@ -166,7 +166,20 @@ function saveTournaments() {
 function displayTournaments() {
 
     tournamentList.innerHTML = "";
+function displayTournaments() {
 
+    tournamentList.innerHTML = "";
+
+    // Update dashboard card (only future/today tournaments)
+    const upcomingCard = document.getElementById("upcomingTournamentsCount");
+    if (upcomingCard) {
+        upcomingCard.textContent = tournaments.filter(
+            t => t.date >= getTodayDate()
+        ).length;
+    }
+
+    tournaments.forEach((tournament, index) => {
+    // ...rest stays the same
     tournaments.forEach((tournament, index) => {
 
         const row = document.createElement("tr");
@@ -237,7 +250,7 @@ tournamentForm.addEventListener("submit", function(event) {
     alert("Tournament added successfully!");
 
 });
-
+}
 // Initial display
 saveTournaments();
 
@@ -1068,39 +1081,49 @@ updateEquipmentSummary();
  // SPORTIFY SIDEBAR PAGE NAVIGATION
 
 const navLinks = document.querySelectorAll(".sidebar nav a");
-const dashboardHeader = document.querySelector("header");
-const allSections = document.querySelectorAll(".content-section");
+const pages = document.querySelectorAll(".main-content > section");
+const pageTitle = document.querySelector(".main-content header h1");
+const pageSubtitle = document.querySelector(".main-content header p");
+
+const pageInfo = {
+    dashboardSection:  ["Dashboard", "Welcome to SPORTIFY Management System"],
+    sportsSection:     ["Sports Activities", "Exercise routines for every sport"],
+    tournamentSection: ["Tournaments", "Schedule and manage tournaments"],
+    playersSection:    ["Players", "Register and manage players"],
+    attendanceSection: ["Attendance", "Mark daily player attendance"],
+    equipmentSection:  ["Equipment", "Track sports equipment inventory"]
+};
+
+function showPage(pageId) {
+
+    // Show only the selected section
+    pages.forEach(function(page) {
+        page.hidden = page.id !== pageId;
+    });
+
+    // Update header text
+    if (pageInfo[pageId]) {
+        pageTitle.textContent = pageInfo[pageId][0];
+        pageSubtitle.textContent = pageInfo[pageId][1];
+    }
+
+    // Highlight active sidebar link
+    navLinks.forEach(function(link) {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("data-section") === pageId
+        );
+    });
+
+    window.scrollTo(0, 0);
+}
 
 navLinks.forEach(function(link) {
     link.addEventListener("click", function(event) {
         event.preventDefault();
-
-        const pageId = link.getAttribute("data-section");
-
-        // Hide dashboard header
-        if (dashboardHeader) {
-            dashboardHeader.hidden = pageId !== "dashboardSection";
-        }
-
-        // Show only the selected section
-        allSections.forEach(function(section) {
-            section.hidden = section.id !== pageId;
-        });
-
-        // Update active sidebar button
-        navLinks.forEach(function(navLink) {
-            navLink.classList.remove("active");
-        });
-
-        link.classList.add("active");
+        showPage(link.getAttribute("data-section"));
     });
 });
 
-// Show Dashboard when website opens
-allSections.forEach(function(section) {
-    section.hidden = section.id !== "dashboardSection";
-});
-
-if (dashboardHeader) {
-    dashboardHeader.hidden = false;
-}
+// Show Dashboard when the website opens
+showPage("dashboardSection");
