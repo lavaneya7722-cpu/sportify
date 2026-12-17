@@ -375,3 +375,130 @@ th {
     }
 
 }
+
+/* =====================================
+   EQUIPMENT MANAGEMENT
+===================================== */
+
+.equipment-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.equipment-form input,
+.equipment-form select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.equipment-form button {
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.equipment-form button:hover {
+    background: #14213d;
+}
+
+#cancelEquipmentEdit {
+    background: #64748b;
+}
+
+#cancelEquipmentEdit:hover {
+    background: #475569;
+}
+
+/* Equipment Summary Cards */
+
+.equipment-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.equipment-stat {
+    background: #eef4ff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.equipment-stat h3 {
+    color: #555;
+    font-size: 14px;
+}
+
+.equipment-stat p {
+    color: #2563eb;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* Equipment Action Buttons */
+
+.edit-equipment-btn {
+    background: #2563eb;
+    color: white;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.delete-equipment-btn {
+    background: #dc2626;
+    color: white;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.edit-equipment-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-equipment-btn:hover {
+    background: #b91c1c;
+}
+
+/* Equipment Status */
+
+.equipment-status {
+    font-weight: bold;
+    color: #15803d;
+}
+
+.equipment-status.low-stock {
+    color: #b45309;
+}
+
+.equipment-status.unavailable {
+    color: #dc2626;
+}
+
+/* Responsive Equipment Layout */
+
+@media (max-width: 600px) {
+
+    .equipment-form {
+        grid-template-columns: 1fr;
+    }
+
+    .equipment-summary {
+        grid-template-columns: 1fr;
+    }
+
+}
