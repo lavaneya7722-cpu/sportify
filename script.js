@@ -1069,63 +1069,59 @@ function updateEquipmentSummary() {
 displayEquipment();
 
 updateEquipmentSummary();
+// SPORTIFY SIDEBAR PAGE NAVIGATION
 
- // SIDEBAR NAVIGATION
-
-const sidebarButtons = document.querySelectorAll(".sidebar nav a");
-
+const navLinks = document.querySelectorAll(".sidebar nav a");
 const dashboardHeader = document.querySelector("header");
 const dashboardCards = document.getElementById("dashboardSection");
 
-const pageSections = document.querySelectorAll(".content-section");
+const allSections = document.querySelectorAll(".content-section");
 
-sidebarButtons.forEach(button => {
-    button.addEventListener("click", function(event) {
+function showPage(pageId) {
 
+    // Hide dashboard header and cards
+    dashboardHeader.hidden = true;
+    dashboardCards.hidden = true;
+
+    // Hide all content sections
+    allSections.forEach(section => {
+        section.hidden = true;
+    });
+
+    // Show selected page
+    if (pageId === "dashboardSection") {
+        dashboardHeader.hidden = false;
+        dashboardCards.hidden = false;
+    } else {
+        const selectedPage = document.getElementById(pageId);
+
+        if (selectedPage) {
+            selectedPage.hidden = false;
+        }
+    }
+
+    // Update sidebar highlight
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+    });
+
+    const activeLink = document.querySelector(
+        '.sidebar nav a[data-section="' + pageId + '"]'
+    );
+
+    if (activeLink) {
+        activeLink.classList.add("active");
+    }
+}
+
+// Sidebar click events
+navLinks.forEach(link => {
+    link.addEventListener("click", function(event) {
         event.preventDefault();
 
-        const selectedSection = this.dataset.section;
-
-        // Hide dashboard header
-        dashboardHeader.hidden = true;
-
-        // Hide dashboard cards
-        dashboardCards.hidden = true;
-
-        // Hide all content sections
-        pageSections.forEach(section => {
-            section.hidden = true;
-        });
-
-        // Show selected section
-        if (selectedSection === "dashboardSection") {
-
-            dashboardHeader.hidden = false;
-            dashboardCards.hidden = false;
-
-        } else {
-
-            const sectionToShow = document.getElementById(selectedSection);
-
-            if (sectionToShow) {
-                sectionToShow.hidden = false;
-            }
-        }
-
-        // Update active sidebar button
-        sidebarButtons.forEach(link => {
-            link.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
+        showPage(this.dataset.section);
     });
 });
 
-// Show Dashboard when website opens
-dashboardHeader.hidden = false;
-dashboardCards.hidden = false;
-
-pageSections.forEach(section => {
-    section.hidden = true;
-});
+// Open Dashboard first
+showPage("dashboardSection");
