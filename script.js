@@ -637,7 +637,7 @@ if (presentCard) {
     presentCard.textContent = presentPlayers;
 
 }
-
+        }
 // Initial display
 displayPlayers();
 
