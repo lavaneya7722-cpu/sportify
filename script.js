@@ -623,24 +623,21 @@ function updateDashboardStats() {
     }
 
     // Today's attendance
-    const presentCard = document.querySelector(
-        "#todayAttendanceCount"
-    );
+const presentCard = document.querySelector(
+    "#todayAttendanceCount"
+);
 
-    if (presentCard) {
+if (presentCard) {
 
-        const todayRecords = attendanceRecords[getTodayDate()] || {};
+    const todayRecords = attendanceRecords[getTodayDate()] || {};
 
-        const presentPlayers = Object.values(todayRecords).filter(
-            status => status === "Present"
-        ).length;
+    const presentPlayers = players.filter(
+        player => todayRecords[player.id] === "Present"
+    ).length;
 
-        presentCard.textContent = presentPlayers;
-
-    }
+    presentCard.textContent = presentPlayers;
 
 }
-
 
 // Initial display
 displayPlayers();
