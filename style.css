@@ -502,3 +502,7 @@ th {
     }
 
 }
+/* Fix SPORTIFY page navigation */
+[hidden] {
+    display: none !important;
+}
